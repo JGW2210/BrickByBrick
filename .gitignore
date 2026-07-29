@@ -1,0 +1,19 @@
+# Nothing that identifies an account or holds real data goes in this repo.
+# The token and gist ID are typed into the settings screen at runtime and
+# live only in localStorage. The data lives in the gist.
+
+*.local.js
+*.local.json
+.env
+.env.*
+
+applications.json
+data/
+scratch/
+*.csv
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
