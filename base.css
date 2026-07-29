@@ -1,0 +1,255 @@
+/* ==========================================================================
+   base.css — NEUTRAL LAYER
+   Shared across every project. Carries structure only: scales, rhythm,
+   motion, component shape. Every colour here is a placeholder grey.
+   Themes supply the character.
+   ========================================================================== */
+
+:root {
+  /* --- Typeface roles. Themes assign the actual faces. --- */
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-body:    ui-sans-serif, system-ui, sans-serif;
+  --font-data:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Type scale. Major third, 1.25. --- */
+  --size-3xs: 0.64rem;
+  --size-2xs: 0.75rem;
+  --size-xs:  0.875rem;
+  --size-s:   1rem;
+  --size-m:   1.125rem;
+  --size-l:   1.424rem;
+  --size-xl:  1.802rem;
+  --size-2xl: 2.281rem;
+  --size-3xl: 2.887rem;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  --leading-tight:  1.08;
+  --leading-snug:   1.3;
+  --leading-normal: 1.55;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.1em;
+
+  /* --- Space. 4px base, doubling loosely. --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+
+  /* --- Radii. Deliberately tight. Bricks are not round. --- */
+  --radius-none: 0;
+  --radius-s:    2px;
+  --radius-m:    4px;
+  --radius-l:    8px;
+  --radius-full: 999px;
+
+  /* --- Elevation. Themes may re-tint the shadow colour. --- */
+  --shadow-tint: 0 0% 8%;
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px hsl(var(--shadow-tint) / 0.10);
+  --shadow-2: 0 2px 6px hsl(var(--shadow-tint) / 0.12), 0 1px 2px hsl(var(--shadow-tint) / 0.08);
+  --shadow-3: 0 8px 24px hsl(var(--shadow-tint) / 0.16), 0 2px 6px hsl(var(--shadow-tint) / 0.10);
+
+  /* --- Motion. Four durations, no more. --- */
+  --motion-instant:    90ms;   /* state flips: hover, focus, checkbox */
+  --motion-quick:     160ms;   /* small reveals: tooltip, menu */
+  --motion-settle:    320ms;   /* things arriving: card, panel, toast */
+  --motion-deliberate:520ms;   /* the one thing you want watched */
+
+  --ease-standard:  cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter:     cubic-bezier(0, 0, 0, 1);
+  --ease-exit:      cubic-bezier(0.3, 0, 1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.42, 0.64, 1);
+
+  /* --- Semantic colour. Neutral placeholders. NEVER use raw hex in a
+         component. Only these names. This is what makes themes swap. --- */
+  --ground:         #ECECEC;  /* page behind everything */
+  --ground-deep:    #DADADA;  /* recessed wells, insets */
+  --surface:        #F7F7F7;  /* cards, panels, sheets */
+  --surface-raised: #FFFFFF;  /* menus, dialogs, anything floating */
+  --line:           #D6D6D6;  /* hairlines, dividers */
+  --line-strong:    #B4B4B4;  /* input borders, table rules */
+  --ink:            #1C1C1C;  /* primary text */
+  --ink-muted:      #6A6A6A;  /* secondary text, captions */
+  --ink-inverse:    #FFFFFF;  /* text on accent fills */
+  --accent:         #444444;  /* primary action, focus */
+  --accent-hover:   #2E2E2E;
+  --accent-soft:    #E4E4E4;  /* accent-tinted fill */
+  --positive:       #3E6B4A;
+  --caution:        #7A6533;
+  --negative:       #7A3B33;
+
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--size-s);
+  line-height: var(--leading-normal);
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+h1 { font-size: var(--size-3xl); }
+h2 { font-size: var(--size-xl); }
+h3 { font-size: var(--size-l); }
+h4 { font-size: var(--size-m); }
+p  { margin: 0 0 var(--space-4); max-width: 68ch; }
+a  { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code, .num {
+  font-family: var(--font-data);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* --- Eyebrow: a small uppercase label. Used to name a thing, never to
+       decorate one. --- */
+.eyebrow {
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: var(--font-body);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-s);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--motion-instant) var(--ease-standard),
+              border-color var(--motion-instant) var(--ease-standard),
+              transform var(--motion-instant) var(--ease-standard);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary   { background: var(--accent); color: var(--ink-inverse); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+.btn-quiet     { background: transparent; color: var(--ink-muted); padding-inline: var(--space-2); }
+.btn-quiet:hover { color: var(--ink); background: var(--accent-soft); }
+.btn:disabled  { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* --- Fields --- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.field > label { font-size: var(--size-xs); font-weight: var(--weight-medium); }
+.field > .hint { font-size: var(--size-2xs); color: var(--ink-muted); }
+.input, .select, .textarea {
+  font-family: var(--font-body);
+  font-size: var(--size-xs);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  padding: var(--space-3);
+  width: 100%;
+  transition: border-color var(--motion-instant) var(--ease-standard);
+}
+.input:hover, .select:hover, .textarea:hover { border-color: var(--ink-muted); }
+.input::placeholder { color: var(--ink-muted); }
+.textarea { min-height: 5rem; resize: vertical; }
+
+/* --- Card --- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-1);
+}
+
+/* --- Tag: a status pill. Colour is meaning, never decoration. --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  border: 1px solid currentColor;
+  background: var(--surface-raised);
+}
+.tag::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* --- Table --- */
+.table { width: 100%; border-collapse: collapse; font-size: var(--size-xs); }
+.table th {
+  text-align: left;
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line-strong);
+}
+.table td { padding: var(--space-3); border-bottom: 1px solid var(--line); }
+.table tbody tr { transition: background var(--motion-instant) var(--ease-standard); }
+.table tbody tr:hover { background: var(--accent-soft); }
+.table .num { text-align: right; }
+
+/* --- Nav --- */
+.nav { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); }
+.nav a {
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--motion-instant) var(--ease-standard),
+              border-color var(--motion-instant) var(--ease-standard);
+}
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* --- Reduced motion. Not optional. --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

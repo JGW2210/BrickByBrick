@@ -1,0 +1,31 @@
+{
+  "name": "Brick Tower",
+  "short_name": "Brick Tower",
+  "description": "Job application tracker. Every application laid as a course of brick.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#D2D9DD",
+  "theme_color": "#D2D9DD",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Log application", "url": "./#/applications" },
+    { "name": "Insights", "url": "./#/insights" }
+  ]
+}

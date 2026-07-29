@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Brick Tower</title>
+  <!-- Maskable: everything that matters sits inside the middle 80%, so a
+       platform can crop this to a circle or a squircle without losing a
+       course off the top. -->
+  <rect width="512" height="512" fill="#D2D9DD"/>
+
+  <g fill="#9B4A38">
+    <rect x="164" y="348" width="92" height="40" rx="2"/>
+    <rect x="260" y="348" width="92" height="40" rx="2"/>
+
+    <rect x="164" y="304" width="44" height="40" rx="2"/>
+    <rect x="212" y="304" width="92" height="40" rx="2"/>
+    <rect x="308" y="304" width="44" height="40" rx="2"/>
+
+    <rect x="164" y="260" width="92" height="40" rx="2"/>
+    <rect x="260" y="260" width="92" height="40" rx="2"/>
+
+    <rect x="164" y="216" width="44" height="40" rx="2"/>
+    <rect x="212" y="216" width="92" height="40" rx="2" fill="#37444F"/>
+    <rect x="308" y="216" width="44" height="40" rx="2"/>
+
+    <rect x="164" y="172" width="92" height="40" rx="2"/>
+    <rect x="260" y="172" width="92" height="40" rx="2" fill="#C0A268"/>
+
+    <rect x="164" y="128" width="44" height="40" rx="2"/>
+    <rect x="212" y="128" width="92" height="40" rx="2"/>
+    <rect x="308" y="128" width="44" height="40" rx="2"/>
+  </g>
+
+  <rect x="164" y="128" width="188" height="260" fill="url(#bevelM)" pointer-events="none"/>
+  <defs>
+    <linearGradient id="bevelM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="40%"  stop-color="#fff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="132" y="390" width="252" height="4" fill="#A9A296"/>
+</svg>

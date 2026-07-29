@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="brick">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brick Tower</title>
+<meta name="description" content="Job application tracker. Every application laid as a course of brick.">
+<meta name="theme-color" content="#D2D9DD">
+<meta name="color-scheme" content="light">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme-brick.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="gauge" aria-hidden="true"><span>Gauge rod &middot; 1 tick = 1 course = 75 mm</span></div>
+
+<div id="banners"></div>
+
+<header class="topbar">
+  <div class="page">
+    <div class="topbar-in">
+      <a class="brand" href="#/tower">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Brick Tower</span>
+      </a>
+
+      <div class="measure" id="measure" aria-live="polite">
+        <span><b class="num" id="mCourses">0</b> <span class="unit">courses</span></span>
+        <span><b class="num" id="mMetres">0.00</b> <span class="unit">m</span></span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="sync-dot" id="syncDot" data-state="off" title="Sync not set up"></span>
+        <button class="btn btn-primary" id="logBtn">Log application</button>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a href="#/tower">Tower</a>
+      <a href="#/applications">Applications</a>
+      <a href="#/insights">Insights</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page view" id="view"></main>
+
+<div id="modalRoot"></div>
+<div class="toasts" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

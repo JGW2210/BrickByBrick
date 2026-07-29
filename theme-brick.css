@@ -1,0 +1,142 @@
+/* ==========================================================================
+   theme-brick.css — CHARACTER LAYER
+   Everything specific to Brick Tower lives here and nowhere else.
+   ========================================================================== */
+
+[data-theme="brick"] {
+  /* --- Faces ---
+     Display is Bricolage Grotesque: variable width, slightly irregular,
+     reads as signage rather than editorial. Used at headings only.
+     Body is Archivo, a workmanlike grotesque that holds up small.
+     Data is Martian Mono for anything measured: courses, heights, counts. */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-data:    'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Palette ---
+     Sourced from real UK brickwork, not from a mood. Ground is overcast
+     sky, because a tower is always read against sky. Surfaces are lime
+     mortar. Everything that carries meaning is an actual brick type. */
+  --sky:               #D2D9DD;
+  --sky-deep:          #B7C2C8;
+  --mortar:            #EAE7E0;
+  --mortar-light:      #F4F2EC;
+  --stock-red:         #9B4A38;   /* live application */
+  --stock-red-deep:    #7E3A2B;
+  --stock-buff:        #C0A268;   /* London stock. AAT study bricks. */
+  --engineering-blue:  #37444F;   /* Staffordshire blue. Interview reached. */
+  --clinker:           #2B2321;   /* overburnt. Rejected. Also body text. */
+  --weathered:         #C7C2B7;   /* ghosted: leached, washed out */
+
+  /* --- Semantic mapping. Components never see the names above. --- */
+  --ground:         var(--sky);
+  --ground-deep:    var(--sky-deep);
+  --surface:        var(--mortar);
+  --surface-raised: var(--mortar-light);
+  --line:           #CFCAC0;
+  --line-strong:    #A9A296;
+  --ink:            var(--clinker);
+  --ink-muted:      #6E655E;
+  --ink-inverse:    var(--mortar-light);
+  --accent:         var(--stock-red);
+  --accent-hover:   var(--stock-red-deep);
+  --accent-soft:    #E0D5CE;
+  --positive:       #4A6350;
+  --caution:        #8A6D33;
+  --negative:       var(--stock-red-deep);
+
+  --shadow-tint: 20 20% 14%;   /* shadows lean warm, like brick dust */
+
+  /* --- Brick state colours. The single source of truth for both the
+         tower renderer and every chart. data.js references these tokens
+         by name and never carries a hex value of its own. --- */
+  --brick-applied:      var(--stock-red);
+  --brick-acknowledged: #B0563F;
+  --brick-interview:    var(--engineering-blue);
+  --brick-offer:        #C89B3C;
+  --brick-rejected:     var(--clinker);
+  --brick-ghosted:      var(--weathered);
+  --brick-study:        var(--stock-buff);
+
+  /* --- Coursing. The measurement that governs the whole product. --- */
+  --course-height: 75px;   /* 1 brick = 1 course = 75mm */
+  --brick-length: 215px;
+  --mortar-joint: 10px;
+}
+
+/* --- Datum line. A section heading is a levelled reference height, the
+       way a bricklayer marks one on a wall. The triangle is the datum
+       mark. This encodes the coursing system, it does not decorate. --- */
+[data-theme="brick"] .datum {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+[data-theme="brick"] .datum::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+[data-theme="brick"] .datum-mark {
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid var(--accent);
+  flex: none;
+}
+
+/* --- Brick face. The tactile treatment: a warm base, a fired top edge
+       catching light, a shadowed underside, and enough grain that no two
+       bricks read identical. --- */
+[data-theme="brick"] .brick {
+  position: relative;
+  border-radius: 1px;
+  background:
+    linear-gradient(180deg,
+      hsl(0 0% 100% / 0.16) 0%,
+      hsl(0 0% 100% / 0) 34%,
+      hsl(0 0% 0% / 0.10) 100%),
+    var(--brick-applied);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.18),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.22),
+    0 1px 1px hsl(var(--shadow-tint) / 0.28);
+}
+/* Grain: fine irregular speckle, low opacity. Enough to feel fired clay,
+   not enough to read as noise. */
+[data-theme="brick"] .brick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 22% 38%, hsl(0 0% 0% / 0.30) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 68% 24%, hsl(0 0% 0% / 0.22) 0.7px, transparent 1.4px),
+    radial-gradient(circle at 44% 76%, hsl(0 0% 0% / 0.26) 0.5px, transparent 1.1px),
+    radial-gradient(circle at 84% 64%, hsl(0 0% 0% / 0.18) 0.8px, transparent 1.5px);
+  background-size: 13px 9px, 17px 11px, 11px 7px, 19px 13px;
+  pointer-events: none;
+}
+[data-theme="brick"] .brick--acknowledged { --brick-applied: var(--brick-acknowledged); }
+[data-theme="brick"] .brick--interview    { --brick-applied: var(--brick-interview); }
+[data-theme="brick"] .brick--offer        { --brick-applied: var(--brick-offer); }
+[data-theme="brick"] .brick--rejected     { --brick-applied: var(--brick-rejected); }
+[data-theme="brick"] .brick--ghosted      { --brick-applied: var(--brick-ghosted); }
+[data-theme="brick"] .brick--study        { --brick-applied: var(--brick-study); }
+
+/* --- Laying a brick. The signature motion of the product. It swings in
+       from the trowel side, drops, and settles with a small overshoot as
+       the mortar takes the weight. Used once, on the newest course. --- */
+@keyframes lay-brick {
+  0%   { transform: translate(14px, -34px) rotate(5deg); opacity: 0; }
+  55%  { opacity: 1; }
+  78%  { transform: translate(0, 2px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+[data-theme="brick"] .is-laying {
+  animation: lay-brick var(--motion-deliberate) var(--ease-overshoot) both;
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Brick Tower</title>
+  <rect width="512" height="512" fill="#D2D9DD"/>
+
+  <!-- Six courses in stretcher bond, alternating offset by half a brick.
+       Mortar is the gap, not a drawn line: the sky shows through it. -->
+  <g fill="#9B4A38">
+    <!-- course 1 -->
+    <rect x="112" y="392" width="140" height="56" rx="2"/>
+    <rect x="260" y="392" width="140" height="56" rx="2"/>
+    <!-- course 2, offset -->
+    <rect x="112" y="328" width="66"  height="56" rx="2"/>
+    <rect x="186" y="328" width="140" height="56" rx="2"/>
+    <rect x="334" y="328" width="66"  height="56" rx="2"/>
+    <!-- course 3 -->
+    <rect x="112" y="264" width="140" height="56" rx="2"/>
+    <rect x="260" y="264" width="140" height="56" rx="2"/>
+    <!-- course 4, the interview course in Staffordshire blue -->
+    <rect x="112" y="200" width="66"  height="56" rx="2"/>
+    <rect x="186" y="200" width="140" height="56" rx="2" fill="#37444F"/>
+    <rect x="334" y="200" width="66"  height="56" rx="2"/>
+    <!-- course 5 -->
+    <rect x="112" y="136" width="140" height="56" rx="2"/>
+    <rect x="260" y="136" width="140" height="56" rx="2" fill="#C0A268"/>
+    <!-- course 6 -->
+    <rect x="112" y="72"  width="66"  height="56" rx="2"/>
+    <rect x="186" y="72"  width="140" height="56" rx="2"/>
+    <rect x="334" y="72"  width="66"  height="56" rx="2"/>
+  </g>
+
+  <!-- Fired top edge catching light, shadowed underside. -->
+  <g pointer-events="none">
+    <rect x="112" y="72" width="288" height="376" fill="url(#bevel)"/>
+  </g>
+  <defs>
+    <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="40%"  stop-color="#fff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground line. -->
+  <rect x="64" y="450" width="384" height="4" fill="#A9A296"/>
+</svg>
