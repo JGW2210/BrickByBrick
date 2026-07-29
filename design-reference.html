@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="brick">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brick Tower — Design Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   base.css — NEUTRAL LAYER
+   Split this block into base.css. Shared across every project.
+   Carries structure only: scales, rhythm, motion, component shape.
+   Every colour here is a placeholder grey. Themes supply the character.
+   ========================================================================== */
+
+:root {
+  /* --- Typeface roles. Themes assign the actual faces. --- */
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-body:    ui-sans-serif, system-ui, sans-serif;
+  --font-data:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Type scale. Major third, 1.25. --- */
+  --size-3xs: 0.64rem;
+  --size-2xs: 0.75rem;
+  --size-xs:  0.875rem;
+  --size-s:   1rem;
+  --size-m:   1.125rem;
+  --size-l:   1.424rem;
+  --size-xl:  1.802rem;
+  --size-2xl: 2.281rem;
+  --size-3xl: 2.887rem;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  --leading-tight:  1.08;
+  --leading-snug:   1.3;
+  --leading-normal: 1.55;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.1em;
+
+  /* --- Space. 4px base, doubling loosely. --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+
+  /* --- Radii. Deliberately tight. Bricks are not round. --- */
+  --radius-none: 0;
+  --radius-s:    2px;
+  --radius-m:    4px;
+  --radius-l:    8px;
+  --radius-full: 999px;
+
+  /* --- Elevation. Themes may re-tint the shadow colour. --- */
+  --shadow-tint: 0 0% 8%;
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px hsl(var(--shadow-tint) / 0.10);
+  --shadow-2: 0 2px 6px hsl(var(--shadow-tint) / 0.12), 0 1px 2px hsl(var(--shadow-tint) / 0.08);
+  --shadow-3: 0 8px 24px hsl(var(--shadow-tint) / 0.16), 0 2px 6px hsl(var(--shadow-tint) / 0.10);
+
+  /* --- Motion. Four durations, no more. --- */
+  --motion-instant:    90ms;   /* state flips: hover, focus, checkbox */
+  --motion-quick:     160ms;   /* small reveals: tooltip, menu */
+  --motion-settle:    320ms;   /* things arriving: card, panel, toast */
+  --motion-deliberate:520ms;   /* the one thing you want watched */
+
+  --ease-standard:  cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter:     cubic-bezier(0, 0, 0, 1);
+  --ease-exit:      cubic-bezier(0.3, 0, 1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.42, 0.64, 1);
+
+  /* --- Semantic colour. Neutral placeholders. NEVER use raw hex in a
+         component. Only these names. This is what makes themes swap. --- */
+  --ground:         #ECECEC;  /* page behind everything */
+  --ground-deep:    #DADADA;  /* recessed wells, insets */
+  --surface:        #F7F7F7;  /* cards, panels, sheets */
+  --surface-raised: #FFFFFF;  /* menus, dialogs, anything floating */
+  --line:           #D6D6D6;  /* hairlines, dividers */
+  --line-strong:    #B4B4B4;  /* input borders, table rules */
+  --ink:            #1C1C1C;  /* primary text */
+  --ink-muted:      #6A6A6A;  /* secondary text, captions */
+  --ink-inverse:    #FFFFFF;  /* text on accent fills */
+  --accent:         #444444;  /* primary action, focus */
+  --accent-hover:   #2E2E2E;
+  --accent-soft:    #E4E4E4;  /* accent-tinted fill */
+  --positive:       #3E6B4A;
+  --caution:        #7A6533;
+  --negative:       #7A3B33;
+
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--size-s);
+  line-height: var(--leading-normal);
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+h1 { font-size: var(--size-3xl); }
+h2 { font-size: var(--size-xl); }
+h3 { font-size: var(--size-l); }
+h4 { font-size: var(--size-m); }
+p  { margin: 0 0 var(--space-4); max-width: 68ch; }
+a  { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code, .num {
+  font-family: var(--font-data);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* --- Eyebrow: a small uppercase label. Used to name a thing, never to
+       decorate one. --- */
+.eyebrow {
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: var(--font-body);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-s);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--motion-instant) var(--ease-standard),
+              border-color var(--motion-instant) var(--ease-standard),
+              transform var(--motion-instant) var(--ease-standard);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary   { background: var(--accent); color: var(--ink-inverse); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+.btn-quiet     { background: transparent; color: var(--ink-muted); padding-inline: var(--space-2); }
+.btn-quiet:hover { color: var(--ink); background: var(--accent-soft); }
+.btn:disabled  { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* --- Fields --- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.field > label { font-size: var(--size-xs); font-weight: var(--weight-medium); }
+.field > .hint { font-size: var(--size-2xs); color: var(--ink-muted); }
+.input, .select, .textarea {
+  font-family: var(--font-body);
+  font-size: var(--size-xs);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  padding: var(--space-3);
+  width: 100%;
+  transition: border-color var(--motion-instant) var(--ease-standard);
+}
+.input:hover, .select:hover, .textarea:hover { border-color: var(--ink-muted); }
+.input::placeholder { color: var(--ink-muted); }
+.textarea { min-height: 5rem; resize: vertical; }
+
+/* --- Card --- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-1);
+}
+
+/* --- Tag: a status pill. Colour is meaning, never decoration. --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  border: 1px solid currentColor;
+  background: var(--surface-raised);
+}
+.tag::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* --- Table --- */
+.table { width: 100%; border-collapse: collapse; font-size: var(--size-xs); }
+.table th {
+  text-align: left;
+  font-family: var(--font-data);
+  font-size: var(--size-3xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line-strong);
+}
+.table td { padding: var(--space-3); border-bottom: 1px solid var(--line); }
+.table tbody tr { transition: background var(--motion-instant) var(--ease-standard); }
+.table tbody tr:hover { background: var(--accent-soft); }
+.table .num { text-align: right; }
+
+/* --- Nav --- */
+.nav { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); }
+.nav a {
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--motion-instant) var(--ease-standard),
+              border-color var(--motion-instant) var(--ease-standard);
+}
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* --- Reduced motion. Not optional. --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<style>
+/* ==========================================================================
+   theme-brick.css — CHARACTER LAYER
+   Split this block into theme-brick.css. This file only.
+   Everything specific to Brick Tower lives here and nowhere else.
+   ========================================================================== */
+
+[data-theme="brick"] {
+  /* --- Faces ---
+     Display is Bricolage Grotesque: variable width, slightly irregular,
+     reads as signage rather than editorial. Used at headings only.
+     Body is Archivo, a workmanlike grotesque that holds up small.
+     Data is Martian Mono for anything measured: courses, heights, counts. */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-data:    'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Palette ---
+     Sourced from real UK brickwork, not from a mood. Ground is overcast
+     sky, because a tower is always read against sky. Surfaces are lime
+     mortar. Everything that carries meaning is an actual brick type. */
+  --sky:               #D2D9DD;
+  --sky-deep:          #B7C2C8;
+  --mortar:            #EAE7E0;
+  --mortar-light:      #F4F2EC;
+  --stock-red:         #9B4A38;   /* live application */
+  --stock-red-deep:    #7E3A2B;
+  --stock-buff:        #C0A268;   /* London stock. AAT study bricks. */
+  --engineering-blue:  #37444F;   /* Staffordshire blue. Interview reached. */
+  --clinker:           #2B2321;   /* overburnt. Rejected. Also body text. */
+  --weathered:         #C7C2B7;   /* ghosted: leached, washed out */
+
+  /* --- Semantic mapping. Components never see the names above. --- */
+  --ground:         var(--sky);
+  --ground-deep:    var(--sky-deep);
+  --surface:        var(--mortar);
+  --surface-raised: var(--mortar-light);
+  --line:           #CFCAC0;
+  --line-strong:    #A9A296;
+  --ink:            var(--clinker);
+  --ink-muted:      #6E655E;
+  --ink-inverse:    var(--mortar-light);
+  --accent:         var(--stock-red);
+  --accent-hover:   var(--stock-red-deep);
+  --accent-soft:    #E0D5CE;
+  --positive:       #4A6350;
+  --caution:        #8A6D33;
+  --negative:       var(--stock-red-deep);
+
+  --shadow-tint: 20 20% 14%;   /* shadows lean warm, like brick dust */
+
+  /* --- Brick state colours. The single source of truth for both the
+         tower renderer and every chart. --- */
+  --brick-applied:      var(--stock-red);
+  --brick-acknowledged: #B0563F;
+  --brick-interview:    var(--engineering-blue);
+  --brick-offer:        #C89B3C;
+  --brick-rejected:     var(--clinker);
+  --brick-ghosted:      var(--weathered);
+  --brick-study:        var(--stock-buff);
+
+  /* --- Coursing. The measurement that governs the whole product. --- */
+  --course-height: 75px;   /* 1 brick = 1 course = 75mm */
+  --brick-length: 215px;
+  --mortar-joint: 10px;
+}
+
+/* --- Datum line. A section heading is a levelled reference height, the
+       way a bricklayer marks one on a wall. The triangle is the datum
+       mark. This encodes the coursing system, it does not decorate. --- */
+[data-theme="brick"] .datum {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+[data-theme="brick"] .datum::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+[data-theme="brick"] .datum-mark {
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid var(--accent);
+  flex: none;
+}
+
+/* --- Brick face. The tactile treatment: a warm base, a fired top edge
+       catching light, a shadowed underside, and enough grain that no two
+       bricks read identical. --- */
+[data-theme="brick"] .brick {
+  position: relative;
+  border-radius: 1px;
+  background:
+    linear-gradient(180deg,
+      hsl(0 0% 100% / 0.16) 0%,
+      hsl(0 0% 100% / 0) 34%,
+      hsl(0 0% 0% / 0.10) 100%),
+    var(--brick-applied);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.18),
+    inset 0 -1px 0 hsl(0 0% 0% / 0.22),
+    0 1px 1px hsl(var(--shadow-tint) / 0.28);
+}
+/* Grain: fine irregular speckle, low opacity. Enough to feel fired clay,
+   not enough to read as noise. */
+[data-theme="brick"] .brick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 22% 38%, hsl(0 0% 0% / 0.30) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 68% 24%, hsl(0 0% 0% / 0.22) 0.7px, transparent 1.4px),
+    radial-gradient(circle at 44% 76%, hsl(0 0% 0% / 0.26) 0.5px, transparent 1.1px),
+    radial-gradient(circle at 84% 64%, hsl(0 0% 0% / 0.18) 0.8px, transparent 1.5px);
+  background-size: 13px 9px, 17px 11px, 11px 7px, 19px 13px;
+  pointer-events: none;
+}
+[data-theme="brick"] .brick--acknowledged { --brick-applied: var(--brick-acknowledged); }
+[data-theme="brick"] .brick--interview    { --brick-applied: var(--brick-interview); }
+[data-theme="brick"] .brick--offer        { --brick-applied: var(--brick-offer); }
+[data-theme="brick"] .brick--rejected     { --brick-applied: var(--brick-rejected); }
+[data-theme="brick"] .brick--ghosted      { --brick-applied: var(--brick-ghosted); }
+[data-theme="brick"] .brick--study        { --brick-applied: var(--brick-study); }
+
+/* --- Laying a brick. The signature motion of the product. It swings in
+       from the trowel side, drops, and settles with a small overshoot as
+       the mortar takes the weight. Used once, on the newest course. --- */
+@keyframes lay-brick {
+  0%   { transform: translate(14px, -34px) rotate(5deg); opacity: 0; }
+  55%  { opacity: 1; }
+  78%  { transform: translate(0, 2px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+[data-theme="brick"] .is-laying {
+  animation: lay-brick var(--motion-deliberate) var(--ease-overshoot) both;
+}
+</style>
+
+<style>
+/* ==========================================================================
+   Reference page only. Not part of the system. Do not copy into projects.
+   ========================================================================== */
+.page { max-width: 62rem; margin: 0 auto; padding: var(--space-7) var(--space-5) var(--space-9); }
+.masthead { padding-block: var(--space-8) var(--space-7); border-bottom: 2px solid var(--ink); margin-bottom: var(--space-8); }
+.masthead h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-stretch: 88%; }
+.masthead .lede { font-size: var(--size-m); color: var(--ink-muted); max-width: 46ch; margin-top: var(--space-4); }
+.section { margin-bottom: var(--space-9); scroll-margin-top: var(--space-5); }
+.grid { display: grid; gap: var(--space-4); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* Gauge rod: the timber batten a bricklayer marks course heights on.
+   Ruled at one tick per course. Runs the full height of the document. */
+.gauge {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 46px;
+  background: var(--surface);
+  border-right: 1px solid var(--line-strong);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line-strong) 0 1px,
+    transparent 1px 25px);
+  z-index: 10;
+}
+.gauge span {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-data);
+  font-size: 9px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+@media (max-width: 860px) { .gauge { display: none; } .page { padding-inline: var(--space-4); } }
+@media (min-width: 861px) { .page { padding-left: calc(46px + var(--space-6)); } }
+
+.swatch { border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; background: var(--surface-raised); }
+.swatch .chip { height: 68px; }
+.swatch .meta { padding: var(--space-3); }
+.swatch .name { font-size: var(--size-2xs); font-weight: var(--weight-medium); display: block; }
+.swatch .hex { font-family: var(--font-data); font-size: var(--size-3xs); color: var(--ink-muted); }
+.swatch .use { font-size: var(--size-3xs); color: var(--ink-muted); display: block; margin-top: var(--space-1); }
+
+.spec { display: flex; align-items: baseline; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.spec .label { font-family: var(--font-data); font-size: var(--size-3xs); color: var(--ink-muted); width: 6.5rem; flex: none; }
+.spec .sample { flex: 1; min-width: 0; }
+
+.rule-list { margin: 0; padding: 0; list-style: none; }
+.rule-list li { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-size: var(--size-xs); }
+.rule-list li strong { font-weight: var(--weight-medium); }
+
+.do-dont { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.do-dont > div { padding: var(--space-4); border-radius: var(--radius-m); border: 1px solid var(--line); background: var(--surface-raised); }
+.do-dont .head { font-family: var(--font-data); font-size: var(--size-3xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-bottom: var(--space-2); }
+.do-dont .yes .head { color: var(--positive); }
+.do-dont .no .head { color: var(--negative); }
+.do-dont p { font-size: var(--size-xs); margin: 0; }
+
+.wall { display: flex; flex-direction: column-reverse; gap: 3px; width: 232px; }
+.wall .course { display: flex; gap: 3px; }
+.wall .course .brick { height: 26px; }
+.wall .course .brick.full { width: 112px; }
+.wall .course .brick.half { width: 54.5px; }
+
+.motion-demo { display: flex; gap: var(--space-4); align-items: flex-end; }
+.motion-demo .brick { width: 112px; height: 26px; }
+</style>
+</head>
+
+<body>
+
+<div class="gauge" aria-hidden="true"><span>Gauge rod · 1 tick = 1 course = 75 mm</span></div>
+
+<main class="page">
+
+  <header class="masthead">
+    <span class="eyebrow">Brick Tower · Design reference · v1</span>
+    <h1>Everything here is measured.</h1>
+    <p class="lede">The product turns effort into height. So the interface is built the way a wall is: a fixed course, a levelled datum, a material that shows its own history. This file is the standard, and it is also the stylesheet.</p>
+  </header>
+
+  <!-- ================= HOW TO USE ================= -->
+  <section class="section" id="use">
+    <div class="datum"><span class="datum-mark"></span><h2>How to use this</h2></div>
+    <p>Two layers, two files. <code>base.css</code> is neutral and shared with every other project. <code>theme-brick.css</code> holds everything that makes this one look like itself.</p>
+    <ul class="rule-list">
+      <li><strong>Components only ever reference semantic tokens.</strong> <code>var(--surface)</code>, <code>var(--ink)</code>, <code>var(--accent)</code>. If a component knows a hex value, the theme layer has been broken.</li>
+      <li><strong>The theme maps materials to meanings.</strong> <code>--stock-red</code> is a material. <code>--accent</code> is a meaning. The mapping happens once, in the theme, and nowhere else.</li>
+      <li><strong>Adding a project means writing a new theme file.</strong> Never a new base. If something belongs in every project you build, it goes in base and gets copied across, which is rare and deliberate.</li>
+      <li><strong>Nothing gets a value that isn't on a scale.</strong> No <code>padding: 13px</code>. If the scale doesn't have it, the scale is wrong, so fix the scale.</li>
+    </ul>
+  </section>
+
+  <!-- ================= COLOUR ================= -->
+  <section class="section" id="colour">
+    <div class="datum"><span class="datum-mark"></span><h2>Colour</h2></div>
+    <p>Every colour is taken from real UK brickwork or the weather it stands in. The ground is overcast sky, because a tower is always read against sky, and because warm brick sings against cool grey in a way it never does against cream.</p>
+
+    <span class="eyebrow">Materials</span>
+    <div class="grid grid-3" style="margin-bottom: var(--space-6)">
+      <div class="swatch"><div class="chip" style="background:#D2D9DD"></div><div class="meta"><span class="name">Sky</span><span class="hex">#D2D9DD</span><span class="use">Page ground</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#EAE7E0"></div><div class="meta"><span class="name">Mortar</span><span class="hex">#EAE7E0</span><span class="use">Cards, panels</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#9B4A38"></div><div class="meta"><span class="name">Stock red</span><span class="hex">#9B4A38</span><span class="use">Live application, primary action</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#C0A268"></div><div class="meta"><span class="name">London stock</span><span class="hex">#C0A268</span><span class="use">AAT study bricks</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#37444F"></div><div class="meta"><span class="name">Engineering blue</span><span class="hex">#37444F</span><span class="use">Interview reached</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#2B2321"></div><div class="meta"><span class="name">Clinker</span><span class="hex">#2B2321</span><span class="use">Rejected, body text</span></div></div>
+    </div>
+
+    <span class="eyebrow">Brick states</span>
+    <p style="font-size:var(--size-xs)">These seven are the whole vocabulary. The tower renderer and every chart pull from the same tokens, so a colour never means two different things in two places.</p>
+    <div class="grid grid-3">
+      <div class="swatch"><div class="chip" style="background:#9B4A38"></div><div class="meta"><span class="name">Applied</span><span class="use">Awaiting a reply</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#B0563F"></div><div class="meta"><span class="name">Acknowledged</span><span class="use">They replied</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#37444F"></div><div class="meta"><span class="name">Interview</span><span class="use">Glazed. Catches the eye.</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#C89B3C"></div><div class="meta"><span class="name">Offer</span><span class="use">Rare on purpose</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#2B2321"></div><div class="meta"><span class="name">Rejected</span><span class="use">Overburnt. Height unchanged.</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#C7C2B7"></div><div class="meta"><span class="name">Ghosted</span><span class="use">Leached out by weather</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#C0A268"></div><div class="meta"><span class="name">Study</span><span class="use">Buff, so the split is visible</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= MATERIAL ================= -->
+  <section class="section" id="material">
+    <div class="datum"><span class="datum-mark"></span><h2>The brick face</h2></div>
+    <p>Tactile means three things and no more: a fired top edge catching light, a shadowed underside, and grain fine enough that no two bricks read identical. Anything beyond that is costume.</p>
+    <div class="row" style="gap: var(--space-6); align-items: flex-start">
+      <div class="wall">
+        <div class="course"><span class="brick full"></span><span class="brick full"></span></div>
+        <div class="course"><span class="brick half"></span><span class="brick full"></span><span class="brick half"></span></div>
+        <div class="course"><span class="brick full brick--rejected"></span><span class="brick full"></span></div>
+        <div class="course"><span class="brick half"></span><span class="brick full brick--study"></span><span class="brick half"></span></div>
+        <div class="course"><span class="brick full brick--interview"></span><span class="brick full"></span></div>
+        <div class="course"><span class="brick half brick--ghosted"></span><span class="brick full brick--ghosted"></span><span class="brick half"></span></div>
+      </div>
+      <div style="flex:1; min-width: 16rem">
+        <ul class="rule-list">
+          <li><strong>Stretcher bond.</strong> Alternate courses offset by half a brick. It is how walls are actually laid, and it stops the tower reading as a stacked bar chart.</li>
+          <li><strong>One earned brick is one course.</strong> 75&nbsp;mm. The face renders two bricks wide for the bond, but height only ever counts courses.</li>
+          <li><strong>Mortar is the gap, not a drawn line.</strong> 3&nbsp;px at reference scale, and it is the ground colour showing through.</li>
+          <li><strong>No border radius above 1&nbsp;px.</strong> Bricks have arrises, not corners.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TYPE ================= -->
+  <section class="section" id="type">
+    <div class="datum"><span class="datum-mark"></span><h2>Type</h2></div>
+    <p>Three faces, three jobs. Display is used sparingly and set tight. Body does the work. Data handles anything measured, because measurements need to line up in a column.</p>
+
+    <div class="spec"><span class="label">3xl · display</span><span class="sample" style="font-family:var(--font-display); font-size:var(--size-3xl); font-weight:700; letter-spacing:var(--tracking-tight)">Eleven metres</span></div>
+    <div class="spec"><span class="label">xl · display</span><span class="sample" style="font-family:var(--font-display); font-size:var(--size-xl); font-weight:700">Section heading</span></div>
+    <div class="spec"><span class="label">l · display</span><span class="sample" style="font-family:var(--font-display); font-size:var(--size-l); font-weight:600">Subheading</span></div>
+    <div class="spec"><span class="label">s · body</span><span class="sample">Standard paragraph text. Archivo holds its shape at small sizes and does not draw attention to itself, which is the whole job.</span></div>
+    <div class="spec"><span class="label">xs · body</span><span class="sample" style="font-size:var(--size-xs)">Interface text: labels, buttons, table cells, form hints.</span></div>
+    <div class="spec"><span class="label">2xs · data</span><span class="sample num" style="font-size:var(--size-2xs)">147 courses · 11.03 m · 68%</span></div>
+    <div class="spec"><span class="label">3xs · eyebrow</span><span class="sample eyebrow" style="margin:0">Applications this week</span></div>
+
+    <ul class="rule-list" style="margin-top: var(--space-5)">
+      <li><strong>Numerals are always tabular.</strong> Heights and counts change constantly. Digits that shift width while you watch make a stable interface feel unstable.</li>
+      <li><strong>Display face never goes below <code>--size-l</code>.</strong> Its character is in the widths, and the widths vanish at small sizes.</li>
+      <li><strong>Sentence case everywhere except eyebrows.</strong> Uppercase is a structural signal, so spending it on headings wastes it.</li>
+    </ul>
+  </section>
+
+  <!-- ================= SPACE ================= -->
+  <section class="section" id="space">
+    <div class="datum"><span class="datum-mark"></span><h2>Space</h2></div>
+    <p>A 4&nbsp;px base, nine steps. Use the step, not the pixel.</p>
+    <div class="stack">
+      <div class="spec"><span class="label">space-1 · 4px</span><span class="sample"><span style="display:block;height:10px;width:4px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-2 · 8px</span><span class="sample"><span style="display:block;height:10px;width:8px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-3 · 12px</span><span class="sample"><span style="display:block;height:10px;width:12px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-4 · 16px</span><span class="sample"><span style="display:block;height:10px;width:16px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-5 · 24px</span><span class="sample"><span style="display:block;height:10px;width:24px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-6 · 32px</span><span class="sample"><span style="display:block;height:10px;width:32px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-7 · 48px</span><span class="sample"><span style="display:block;height:10px;width:48px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-8 · 64px</span><span class="sample"><span style="display:block;height:10px;width:64px;background:var(--accent)"></span></span></div>
+      <div class="spec"><span class="label">space-9 · 96px</span><span class="sample"><span style="display:block;height:10px;width:96px;background:var(--accent)"></span></span></div>
+    </div>
+  </section>
+
+  <!-- ================= COMPONENTS ================= -->
+  <section class="section" id="components">
+    <div class="datum"><span class="datum-mark"></span><h2>Components</h2></div>
+
+    <span class="eyebrow">Buttons</span>
+    <div class="row" style="margin-bottom: var(--space-6)">
+      <button class="btn btn-primary">Log application</button>
+      <button class="btn btn-secondary">Add a note</button>
+      <button class="btn btn-quiet">Cancel</button>
+      <button class="btn btn-primary" disabled>Syncing</button>
+    </div>
+
+    <span class="eyebrow">Fields</span>
+    <div class="grid grid-2" style="margin-bottom: var(--space-6)">
+      <div class="field">
+        <label for="co">Company</label>
+        <input class="input" id="co" placeholder="Who you applied to">
+      </div>
+      <div class="field">
+        <label for="cv">CV used</label>
+        <select class="select" id="cv">
+          <option>Default</option>
+          <option>Tailored</option>
+          <option>Rewritten for this role</option>
+        </select>
+        <span class="hint">Tailored and rewritten lay extra bricks.</span>
+      </div>
+    </div>
+
+    <span class="eyebrow">Status tags</span>
+    <div class="row" style="margin-bottom: var(--space-6)">
+      <span class="tag" style="color:#9B4A38">Applied</span>
+      <span class="tag" style="color:#B0563F">Acknowledged</span>
+      <span class="tag" style="color:#37444F">Interview</span>
+      <span class="tag" style="color:#C89B3C">Offer</span>
+      <span class="tag" style="color:#2B2321">Rejected</span>
+      <span class="tag" style="color:#8A8378">Ghosted</span>
+    </div>
+
+    <span class="eyebrow">Navigation</span>
+    <nav class="nav" style="margin-bottom: var(--space-6)">
+      <a href="#components" aria-current="page">Tower</a>
+      <a href="#components">Applications</a>
+      <a href="#components">Insights</a>
+      <a href="#components">Settings</a>
+    </nav>
+
+    <span class="eyebrow">Table</span>
+    <div class="card" style="padding:0; overflow:hidden; margin-bottom: var(--space-6)">
+      <table class="table">
+        <thead><tr><th>Company</th><th>Role</th><th>CV</th><th>Status</th><th class="num">Bricks</th></tr></thead>
+        <tbody>
+          <tr><td>Ellwood &amp; Pike</td><td>Trainee Accountant</td><td>Rewritten</td><td><span class="tag" style="color:#37444F">Interview</span></td><td class="num">6</td></tr>
+          <tr><td>Harding Clark</td><td>Accounts Assistant</td><td>Tailored</td><td><span class="tag" style="color:#B0563F">Acknowledged</span></td><td class="num">4</td></tr>
+          <tr><td>Netherfield LLP</td><td>Audit Apprentice</td><td>Default</td><td><span class="tag" style="color:#8A8378">Ghosted</span></td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="eyebrow">Empty state</span>
+    <div class="card" style="text-align:center; padding: var(--space-7)">
+      <h3 style="margin-bottom: var(--space-2)">No bricks yet</h3>
+      <p style="color:var(--ink-muted); max-width:34ch; margin-inline:auto; font-size:var(--size-xs)">The first course goes down the moment you log an application.</p>
+      <button class="btn btn-primary">Log the first one</button>
+    </div>
+  </section>
+
+  <!-- ================= MOTION ================= -->
+  <section class="section" id="motion">
+    <div class="datum"><span class="datum-mark"></span><h2>Motion</h2></div>
+    <p>Four durations. If something needs a fifth, it probably needs rethinking instead.</p>
+    <ul class="rule-list" style="margin-bottom: var(--space-5)">
+      <li><code>--motion-instant</code> · 90&nbsp;ms · state flips. Hover, focus, checkbox. Should feel like nothing.</li>
+      <li><code>--motion-quick</code> · 160&nbsp;ms · small reveals. Tooltip, menu, tag change.</li>
+      <li><code>--motion-settle</code> · 320&nbsp;ms · things arriving. Card, panel, toast.</li>
+      <li><code>--motion-deliberate</code> · 520&nbsp;ms · the one thing you want watched. Laying a brick. Nothing else earns this.</li>
+    </ul>
+
+    <span class="eyebrow">Laying a brick · the signature</span>
+    <p style="font-size:var(--size-xs)">Swings in from the trowel side, drops, settles with a small overshoot as the mortar takes the weight. It runs once, on the newest course, in the detail view. Never on the zoomed-out tower, and never on more than one brick at a time.</p>
+    <div class="motion-demo" style="margin-bottom: var(--space-5)">
+      <span class="brick is-laying" id="demoBrick"></span>
+      <button class="btn btn-secondary" id="replayBtn">Replay</button>
+    </div>
+
+    <ul class="rule-list">
+      <li><strong>Motion reports, it does not decorate.</strong> Every animation in this product says one of two things: something arrived, or something changed state.</li>
+      <li><strong>Nothing loops.</strong> An interface that moves while you read it is an interface you stop reading.</li>
+      <li><strong>Reduced motion is honoured everywhere.</strong> The brick still appears, it just appears rather than swings.</li>
+    </ul>
+  </section>
+
+  <!-- ================= DATA VIZ ================= -->
+  <section class="section" id="dataviz">
+    <div class="datum"><span class="datum-mark"></span><h2>Data</h2></div>
+    <p>Charts borrow the tower's vocabulary exactly. If a bar is engineering blue, it means interviews, because that is what engineering blue means everywhere else in the product.</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="eyebrow">Applications per week</span>
+        <svg viewBox="0 0 300 150" role="img" aria-label="Bar chart of applications per week" style="width:100%;height:auto">
+          <g stroke="#CFCAC0" stroke-width="1" stroke-dasharray="3 4">
+            <line x1="30" y1="20" x2="290" y2="20"/>
+            <line x1="30" y1="55" x2="290" y2="55"/>
+            <line x1="30" y1="90" x2="290" y2="90"/>
+          </g>
+          <line x1="30" y1="125" x2="290" y2="125" stroke="#A9A296" stroke-width="1"/>
+          <g fill="#9B4A38">
+            <rect x="44"  y="82"  width="26" height="43"/>
+            <rect x="88"  y="60"  width="26" height="65"/>
+            <rect x="132" y="96"  width="26" height="29"/>
+            <rect x="176" y="41"  width="26" height="84"/>
+            <rect x="220" y="70"  width="26" height="55"/>
+          </g>
+          <g fill="#6E655E" font-family="'Martian Mono',monospace" font-size="7">
+            <text x="49"  y="139">W22</text><text x="93"  y="139">W23</text>
+            <text x="137" y="139">W24</text><text x="181" y="139">W25</text>
+            <text x="225" y="139">W26</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">Funnel</span>
+        <svg viewBox="0 0 300 150" role="img" aria-label="Conversion funnel" style="width:100%;height:auto">
+          <g font-family="'Martian Mono',monospace" font-size="7" fill="#6E655E">
+            <rect x="10" y="14"  width="260" height="20" fill="#9B4A38"/><text x="276" y="28">61</text>
+            <rect x="10" y="46"  width="149" height="20" fill="#B0563F"/><text x="165" y="60">35</text>
+            <rect x="10" y="78"  width="55"  height="20" fill="#37444F"/><text x="71"  y="92">13</text>
+            <rect x="10" y="110" width="13"  height="20" fill="#C89B3C"/><text x="29"  y="124">3</text>
+          </g>
+          <g font-family="Archivo,sans-serif" font-size="8" fill="#EAE7E0">
+            <text x="18" y="28">Applied</text><text x="18" y="60">Acknowledged</text>
+            <text x="18" y="92" fill="#EAE7E0">Interview</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <ul class="rule-list" style="margin-top: var(--space-5)">
+      <li><strong>Gridlines are setting-out lines.</strong> Dashed, hairline, mortar coloured, always behind the data.</li>
+      <li><strong>Axis labels use the data face.</strong> Tabular numerals, small, muted. They are reference, not content.</li>
+      <li><strong>Sample size sits next to every rate.</strong> A conversion percentage without an <span class="num">n</span> is a guess wearing a suit.</li>
+      <li><strong>No gradients, no 3D, no shadows on data.</strong> The bricks get to be tactile. The charts do not.</li>
+    </ul>
+  </section>
+
+  <!-- ================= VOICE ================= -->
+  <section class="section" id="voice">
+    <div class="datum"><span class="datum-mark"></span><h2>Voice</h2></div>
+    <p>This app gets used on bad days. It never congratulates, never commiserates, and never pretends a rejection is a learning opportunity. It states what happened and what the wall looks like now.</p>
+    <div class="do-dont">
+      <div class="yes"><div class="head">Write</div><p>Logged. That's 4 bricks, 147 courses, 11.03 m. Next up: a double decker bus at 59 courses.</p></div>
+      <div class="no"><div class="head">Not</div><p>Amazing work! 🎉 You're crushing it! Keep up the momentum, superstar!</p></div>
+      <div class="yes"><div class="head">Write</div><p>Couldn't reach the gist. Your entry is saved here and will sync when you're back online.</p></div>
+      <div class="no"><div class="head">Not</div><p>Oops! Something went wrong. Sorry about that, please try again later.</p></div>
+    </div>
+    <ul class="rule-list" style="margin-top: var(--space-5)">
+      <li><strong>Buttons say what happens.</strong> "Log application", not "Submit". The word survives into the confirmation: log produces "Logged".</li>
+      <li><strong>Errors explain and instruct.</strong> What failed, what happens to the data, what to do. No apology.</li>
+      <li><strong>Measurements are always both.</strong> Courses and metres together, because one is the effort and the other is the picture.</li>
+      <li><strong>Never use streak language.</strong> No "don't break the chain", no "you missed a day". The wall does not care what day it is.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  const brick = document.getElementById('demoBrick');
+  document.getElementById('replayBtn').addEventListener('click', () => {
+    brick.classList.remove('is-laying');
+    void brick.offsetWidth;
+    brick.classList.add('is-laying');
+  });
+</script>
+
+</body>
+</html>
